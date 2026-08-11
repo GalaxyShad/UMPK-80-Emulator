@@ -12,7 +12,7 @@ include(FetchContent)
 
 FetchContent_Declare(SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
-    GIT_TAG 2.6.x)
+    GIT_TAG 2.6.2)
 FetchContent_MakeAvailable(SFML)
 
 FetchContent_Declare(ImGui
@@ -24,7 +24,7 @@ FetchContent_GetProperties(ImGui SOURCE_DIR IMGUI_DIR)
 set(IMGUI_SFML_FIND_SFML OFF)
 FetchContent_Declare(ImGui-SFML
     GIT_REPOSITORY https://github.com/SFML/imgui-sfml
-    GIT_TAG 2.6.x)
+    GIT_TAG v2.6.1)
 FetchContent_MakeAvailable(ImGui-SFML)
 
 file(GLOB_RECURSE SOURCES "src/*.cpp")

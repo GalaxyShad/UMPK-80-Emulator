@@ -1,6 +1,7 @@
 #ifndef CONTROLLER_HPP
 #define CONTROLLER_HPP
 
+#include <atomic>
 #include <mutex>
 #include <thread>
 #include <vector>
@@ -100,11 +101,11 @@ private:
     Disassembler _disasm;
     Dj dj;
 
+    std::atomic<bool> _isUmpkFreezed{true};
+    std::atomic<bool> _isUmpkWorking{true};
+
     std::thread _umpkThread;
     std::mutex _umpkMutex;
-
-    bool _isUmpkFreezed = true;
-    bool _isUmpkWorking = true;
 
 private:
     void _loadSystem();
